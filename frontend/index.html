@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AI-driven Stock Price Prediction Dashboard">
+    <title>Quantum Trader | AI Stock Prediction</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    
+    <div class="container">
+        <header class="header">
+            <h1>Quantum Trader <span>AI Prediction</span></h1>
+            <p>Harness the power of Machine Learning to forecast market trends.</p>
+        </header>
+
+        <main class="dashboard">
+            <!-- Sidebar Controls -->
+            <aside class="glass-panel controls">
+                <h2>Configuration</h2>
+                <div class="input-group">
+                    <label for="ticker">Stock Ticker Symbol</label>
+                    <input type="text" id="ticker" placeholder="e.g. AAPL, TCS.NS, MSFT" autocomplete="off" value="AAPL">
+                </div>
+                
+                <div class="input-group">
+                    <label for="start_date">Start Date</label>
+                    <input type="date" id="start_date" value="2023-01-01">
+                </div>
+
+                <div class="input-group">
+                    <label for="end_date">End Date</label>
+                    <input type="date" id="end_date" value="2024-01-01">
+                </div>
+
+                <div class="input-group">
+                    <label for="timeframe">Timeframe</label>
+                    <select id="timeframe">
+                        <option value="1d">Daily (1d)</option>
+                    </select>
+                </div>
+
+                <div class="btn-group">
+                    <button id="predictBtn" class="btn primary-btn">Predict Future Price</button>
+                    <!-- Instead of two separate visual actions, we will combine the predict and graph data fetching. We can have a distinct visual graph update button if needed, but modern UI expects it in one click. We will leave 1 main predict button that does both as instructed in plan update, but let's fulfill the prompt literal: "2 buttons for predict price and show graph". -->
+                    <button id="graphBtn" class="btn secondary-btn">Show Graph</button>
+                </div>
+                <div id="statusMessage" class="status-msg"></div>
+            </aside>
+
+            <!-- Main Display Area -->
+            <section class="display-area">
+                <!-- Stats Row -->
+                <div class="stats-container">
+                    <div class="glass-panel stat-card prediction-card">
+                        <h3>Predicted Next Day</h3>
+                        <div class="value pulse" id="predictedPrice">$--</div>
+                        <div class="date-label" id="predictionDate">Awaiting Prediction...</div>
+                    </div>
+                    
+                    <div class="glass-panel stat-card accuracy-card">
+                        <h3>Model Details (RF)</h3>
+                        <div class="metrics">
+                            <div class="metric">
+                                <span class="label">Accuracy (R²)</span>
+                                <span class="val" id="r2Score">--%</span>
+                            </div>
+                            <div class="metric">
+                                <span class="label">Root Mean Sq Error</span>
+                                <span class="val" id="rmseError">--</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Investment Simulation Area -->
+                <div class="glass-panel invest-section">
+                    <h3>Investment Simulator</h3>
+                    <p class="invest-desc">Enter an amount to see your projected return if you buy at today's close and sell at our predicted price tomorrow.</p>
+                    <div class="invest-controls">
+                        <div class="input-wrapper">
+                            <span class="currency-symbol">$</span>
+                            <input type="number" id="investAmount" placeholder="1000" min="1" step="100">
+                        </div>
+                        <button id="investBtn" class="btn primary-btn small-btn">Calculate Return</button>
+                    </div>
+                    
+                    <div class="invest-results" id="investResults" style="display: none;">
+                        <div class="invest-metric">
+                            <span class="label">Est. Shares Bought:</span>
+                            <span class="val" id="sharesAcquired">0.00</span>
+                        </div>
+                        <div class="invest-metric">
+                            <span class="label">Projected Exit Value:</span>
+                            <span class="val" id="projectedValue">$0.00</span>
+                        </div>
+                        <div class="invest-metric highlight-metric">
+                            <span class="label">Predicted Profit/Loss:</span>
+                            <span class="val" id="projectedProfit">$0.00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chart Area -->
+                <div class="glass-panel chart-container">
+                    <div class="chart-header">
+                        <h2>Trend Analysis & Projection</h2>
+                        <div class="legend-custom">
+                            <span class="actual-dot"></span> Actual Close
+                            <span class="pred-dot"></span> Predicted Price
+                        </div>
+                    </div>
+                    <div class="chart-wrapper">
+                        <canvas id="predictionChart"></canvas>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

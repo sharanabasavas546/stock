@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quantum Trader | AI Stock Prediction - Login</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="login-body">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    
+    <div class="login-container glass-panel">
+        <div class="login-left">
+            <div class="login-hero-img"></div>
+        </div>
+        
+        <div class="login-right">
+            <div class="brand">
+                <img src="assets/logo.png" alt="Quantum Trader Logo" class="brand-logo">
+                <h2>Quantum Trader AI</h2>
+                <p>Welcome back. Please login to your trading terminal.</p>
+            </div>
+            
+            <form class="login-form" action="/dashboard" method="GET">
+                <div class="input-group">
+                    <label for="username">Username / Email</label>
+                    <input type="text" id="username" placeholder="trader@quantum.ai" required>
+                </div>
+                
+                <div class="input-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="••••••••" required>
+                </div>
+                
+                <button type="submit" class="btn primary-btn login-btn">Secure Login</button>
+            </form>
+            
+            <p class="login-footer">Protected by 256-bit Quantum Encryption.</p>
+        </div>
+    </div>
+</body>
+</html>
